@@ -151,12 +151,13 @@ The app needs no secrets or database, so all of these work on a free plan.
 
 | Option | Setup | Cold start | Notes |
 | --- | --- | --- | --- |
-| **Vercel** (recommended) | `vercel.json` + `api/index.py` | ~1–2 s | No card needed; frontend on the CDN, Django as a Python function |
+| **Vercel** (recommended) | `vercel.json` (services) | ~1–2 s | No card needed; `frontend` (Vite) and `backend` (Django) services on one domain |
 | **Render** | `render.yaml` (Docker) | ~1 min after 15 min idle | No card needed; 750 free hours/month |
 | **Koyeb** | `Dockerfile` | a few seconds after 1 h idle | May ask for card verification |
 
 **Vercel:** go to [vercel.com/new](https://vercel.com/new), import this repo and click **Deploy**. Leave every
-setting as it is; `vercel.json` sets the build. From the CLI: `npx vercel --prod`. On Vercel the cache only lasts
+setting as it is. `vercel.json` defines two services: `frontend` serves every path, and `backend` (Django) serves
+`/api/*` with the full path, so its routes stay `api/plan` and `api/geocode`. Run both locally with `vercel dev`. From the CLI: `npx vercel --prod`. On Vercel the cache only lasts
 while an instance stays warm; it is a speed-up, not a requirement.
 
 **Render:** go to [dashboard.render.com](https://dashboard.render.com) → **New → Blueprint**, pick this repo, then
