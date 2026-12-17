@@ -29,8 +29,9 @@ CACHES = {
     }
 }
 
-# The built React app is served from the site root.
-WHITENOISE_ROOT = BASE_DIR.parent / "frontend" / "dist"
+# The built React app is served from the site root (Docker). On Vercel the CDN serves it instead.
+_DIST = BASE_DIR.parent / "frontend" / "dist"
+WHITENOISE_ROOT = _DIST if _DIST.is_dir() else None
 WHITENOISE_INDEX_FILE = True
 WHITENOISE_AUTOREFRESH = DEBUG
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

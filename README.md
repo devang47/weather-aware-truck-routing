@@ -147,9 +147,26 @@ validation.
 
 ## Deploying
 
-The repo deploys as one Docker service. On [Render](https://render.com): **New → Blueprint → pick this repo**. It
-reads `render.yaml` and needs no environment variables. Any Docker host works the same way (Fly.io, Railway, Cloud
-Run): the container listens on `$PORT`.
+The app needs no secrets or database, so all of these work on a free plan.
+
+| Option | Setup | Cold start | Notes |
+| --- | --- | --- | --- |
+| **Vercel** (recommended) | `vercel.json` + `api/index.py` | ~1–2 s | No card needed; frontend on the CDN, Django as a Python function |
+| **Render** | `render.yaml` (Docker) | ~1 min after 15 min idle | No card needed; 750 free hours/month |
+| **Koyeb** | `Dockerfile` | a few seconds after 1 h idle | May ask for card verification |
+
+**Vercel:** go to [vercel.com/new](https://vercel.com/new), import this repo and click **Deploy**. Leave every
+setting as it is; `vercel.json` sets the build. From the CLI: `npx vercel --prod`. On Vercel the cache only lasts
+while an instance stays warm; it is a speed-up, not a requirement.
+
+**Render:** go to [dashboard.render.com](https://dashboard.render.com) → **New → Blueprint**, pick this repo, then
+**Apply**. It builds the `Dockerfile`, so Django serves both the API and the React app.
+
+**Koyeb (or any Docker host such as Fly.io, Railway or Cloud Run):** create a web service from this GitHub repo with
+the **Dockerfile** builder and expose port 8000. The container listens on `$PORT` and defaults to 8000.
+
+CI (`.github/workflows/ci.yml`) runs the backend tests, the frontend type-check and build, and a Docker build on
+every push.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
