@@ -3,7 +3,7 @@
 A React + Django app that helps a truck driver choose the safest route. It weighs forecast weather at the
 **time the truck reaches each point**, the load weight, and travel time.
 
-**Live demo:** _add the hosted URL here_ · **Walkthrough:** _add the Loom link here_
+**Live demo:** https://weather-aware-truck-routing-xi-orcin.vercel.app · **Walkthrough:** _add the Loom link here_
 
 ![Planner showing three Denver → Salt Lake City routes, risk-coloured checkpoints and the corridor heatmap](docs/screenshot.png)
 
